@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Warm Ivory, Sand, Espresso, Walnut & Terracotta Palette */
+  --ivory: #F5EFE5;
+  --paper: #FAF6EF;
+  --sand: #E5D6C2;
+  --sand-deep: #D8C4AA;
+  --espresso: #3B2B22;
+  --walnut: #72533E;
+  --terracotta: #A65D43;
+  --terracotta-deep: #8A452E;
+  --terracotta-soft: #F2E1DA;
+
+  /* Soft Taupe Borders & Hairlines */
+  --taupe-border: #D9C9B4;
+  --taupe-strong: #A68D73;
+
+  /* Semantic Editorial Accents */
+  --sage: #445E41;
+  --sage-soft: #E8EEE4;
+  --ochre: #85561B;
+  --ochre-soft: #F4EAD8;
+
+  /* Subtle Warm Depth */
+  --shadow-soft: 0 2px 14px -4px rgba(59, 43, 34, 0.06), 0 1px 3px rgba(59, 43, 34, 0.03);
+  --shadow-elevated: 0 10px 30px -10px rgba(59, 43, 34, 0.09), 0 2px 8px rgba(59, 43, 34, 0.04);
+
+  /* Theme tokens */
+  --background: var(--ivory);
+  --foreground: var(--espresso);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-espresso: var(--espresso);
+  --color-walnut: var(--walnut);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-taupe-border: var(--taupe-border);
+  --color-taupe-strong: var(--taupe-strong);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  scrollbar-gutter: stable;
+  background-color: var(--ivory);
+  color: var(--espresso);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ivory);
+  color: var(--espresso);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  text-align: start;
+  overflow-x: clip;
+}
+
+/* Softly Curved Classic Surfaces */
+.paper-surface {
+  background-color: var(--paper);
+  border: 1px solid color-mix(in oklab, var(--taupe-border) 78%, transparent);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.sand-surface {
+  background-color: color-mix(in oklab, var(--sand) 52%, var(--paper));
+  border: 1px solid color-mix(in oklab, var(--taupe-border) 78%, transparent);
+  border-radius: 0.875rem;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.prose-editorial {
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.65rem 1.1rem;
+  background-color: var(--espresso);
+  color: var(--ivory);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Accessible Focus Rings */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* Active navigation indicator (contrast + shape, not color alone) */
+.nav-link[aria-current="page"] {
+  background-color: var(--espresso);
+  color: var(--ivory);
+  border-color: var(--espresso);
+  box-shadow: 0 2px 8px -2px rgba(59, 43, 34, 0.18);
+}
+
+/* Responsive scroll containers */
+.ledger-scroll {
+  overflow-x: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior-x: contain;
+}
+
+/* Forced Colors Mode (Windows High Contrast) */
+@media (forced-colors: active) {
+  .paper-surface,
+  .sand-surface {
+    border: 1px solid CanvasText;
+  }
+
+  .nav-link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    forced-color-adjust: auto;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
